@@ -1,19 +1,18 @@
-#!/bin/bash
-
 polybar=/home/kc/.config/polybar
 st=/home/kc/.config/st
 wallpaper=/home/kc/Pictures/Wallpaper/
 
-list=$(ls ..)
+list=$(ls .. | grep -vE '^(app|code|run\.sh|\.git)$')
 
-app=$(echo -e "$list" | rofi -dmenu -p "Apperance" -theme-str '@import "/home/kc/.config/rofi/colors/catppuccin.rasi"')
+app=$(echo -e "$list" | rofi -dmenu -p "Apperance" -theme /home/kc/Programming/ts/app/config.rasi)
 
 if [ "$app" = "wallpaper" ]; then 
-   wall=$(ls "${wallpaper}" | rofi -dmenu -p "Wallpaper")
+   wall=$(ls "${wallpaper}" | rofi -dmenu -p "Wallpaper" -theme /home/kc/Programming/ts/app/config.rasi)
+   echo "${wallpaper}/${wall}" > "$HOME/.cache/current_wallpaper"
    feh --bg-scale ${wallpaper}/${wall}
 else 
-   list2=$(ls ../$app)
-   finalTheme=$(echo -e "$list2" | rofi -dmenu -p "Furthur" -theme-str '@import "/home/kc/.config/rofi/colors/catppuccin.rasi"')
+   list2=$(ls ../$app | grep -vE '^(app|code|run\.sh|\.git)$')
+   finalTheme=$(echo -e "$list2" | rofi -dmenu -p "Further" -theme /home/kc/Programming/ts/app/config.rasi)
    
    if [ "$app" = "polybar" ]; then 
        cp /home/kc/Programming/ts/polybar/${finalTheme}/colors.ini ${polybar}/configs
@@ -25,4 +24,3 @@ else
        cd /home/kc
    fi 
 fi
-
